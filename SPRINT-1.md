@@ -53,3 +53,9 @@ Esta columna también está vacía al inicio del sprint, pero se espera que una 
 **5. Done**
 
 La columna Done se utiliza para registrar todas las tareas que han sido completadas y aprobadas tras la revisión. Estas tareas han pasado por todas las etapas anteriores y cumplen con los estándares de calidad definidos para el proyecto. La columna "Done" es una referencia visual de los logros alcanzados en el sprint y permite al equipo evaluar su progreso hacia los objetivos generales del proyecto.
+
+## **Funcionalidades Desarrolladas**
+
+Hemos conseguido desarrollar la pagina /home, en la cual hemos implementado un buscador para buscar restaurantes y un apartado de restaurantes destacados, en el cual en este Sprint no esta implementada su función la cual se implementará en el Sprint 2. Además hay un botón de iniciar sesión el cual nos lleva a la página de Login, para que se registren o puedan iniciar sesión Clientes, Repartidores y Restaurantes. 
+
+Cada usuario podrás seleccionar su Rol de registro, y esto le llevará a su respectiva página de regsitro. (Registro cliente, Registro repartidor y Registro restaurante). 
