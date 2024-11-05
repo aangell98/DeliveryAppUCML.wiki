@@ -22,6 +22,25 @@ La columna "Backlog" contiene tareas identificadas como esenciales para el proye
 
 **Servicio de entrega:** Este servicio conecta el menú seleccionado por el cliente con el proceso de entrega, desde el restaurante hasta el destino del cliente. El sistema debe calcular automáticamente el repartidor más adecuado en función de la distancia, disponibilidad y eficiencia histórica, enviando una notificación al repartidor seleccionado.
 
+**Marcar favorito:** 
+
+**Buscar restaurante:**
+ 
+**Realizar pedido:**
+
+**Registrar recogida pedido:**
+
+**Registrar entrega al cliente:**
+Marcar favorito: Esta funcionalidad permitirá a los clientes marcar como favoritos ciertos restaurantes durante la búsqueda. Esto les permite crear una lista personalizada de restaurantes preferidos, facilitando el acceso rápido en futuras ocasiones.
+
+Buscar restaurante: Esta tarea permite a cualquier usuario, tanto registrado como anónimo, buscar y explorar la lista de restaurantes disponibles en la plataforma. La funcionalidad incluirá filtros y opciones de búsqueda para que los usuarios puedan encontrar fácilmente los restaurantes que mejor se ajusten a sus preferencias o ubicación.
+
+Realizar pedido: Esta es una de las funcionalidades principales para los clientes, que les permite seleccionar un restaurante, añadir productos del menú a su pedido, y confirmar los detalles de entrega y pago. La implementación de esta funcionalidad también incluirá el cálculo automático del costo total y una interfaz amigable que facilite la navegación en el proceso de compra.
+
+Registrar recogida pedido: Esta tarea está dirigida a los repartidores y se activa cuando el repartidor recoge el pedido en el restaurante. Al registrar la recogida en el sistema, se asegura un seguimiento en tiempo real del estado del pedido, permitiendo al cliente y al restaurante saber que el pedido ha salido en camino.
+
+Registrar entrega al cliente: Finalmente, esta funcionalidad permite al repartidor registrar la entrega del pedido en la dirección del cliente. La actualización en el sistema facilita la generación de métricas sobre la eficiencia del repartidor y la satisfacción del cliente, además de cerrar el proceso de pedido.
+
 **2. Ready**
 
 La columna "Ready" incluye tareas que están listas para comenzar y que se consideran prioritarias para lograr el objetivo del sprint. Estas tareas incluyen funcionalidades esenciales para la autenticación, gestión de roles, interfaz visual, y aspectos de seguridad:
