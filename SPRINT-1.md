@@ -10,7 +10,7 @@ Una semana
 Establecer la base de la aplicación con funcionalidades esenciales para gestionar usuarios, roles y la estructura visual del sistema, además de asegurar que se implementen las primeras medidas de seguridad.
 
 ## **Funcionalidades Planificadas**
-El tablero Kanban se organiza en cuatro columnas: Backlog, Ready, In Progress e In Review, lo que permite al equipo visualizar y priorizar tareas.
+El tablero Kanban se organiza en cuatro columnas: Backlog, Ready, In Progress, In Review y Done, lo que permite al equipo visualizar y priorizar tareas.
 
 **1. Backlog**
 
