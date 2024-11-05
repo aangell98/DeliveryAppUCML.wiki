@@ -10,7 +10,7 @@ Dos semanas
 Establecer todas las funcionalidades de cada Rol. Que el cliente pueda buscar resturantes ademas de realizar un pedido correctamente, incluyendo metodo de pago, el restaurante debe poder añadir, editar y eliminar los diferentes platos y menus, y por último que el repartidor pueda llevar a cabo un reparto correctamente.
 
 ## **Funcionalidades Planificadas**
-El tablero Kanban se organiza en cuatro columnas: Backlog, Ready, In Progress, In Review y Done, lo que permite al equipo visualizar y priorizar tareas.
+El tablero Kanban se organiza en cinco columnas: Backlog, Ready, In Progress, In Review y Done, lo que permite al equipo visualizar y priorizar tareas.
 
 **1. Backlog**
 
