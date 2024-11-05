@@ -18,8 +18,6 @@ La columna "Backlog" contiene tareas identificadas como esenciales para el proye
 
 **Dar de alta/modificar menú:** Permitir que los administradores de restaurantes creen y editen sus menús. Esta funcionalidad implica un formulario que permite agregar platos y precios, lo que posibilita que los clientes vean la oferta actualizada en tiempo real.
 
-**Registrar recogida de menú:** Esta funcionalidad está destinada a los repartidores, quienes deberán registrar la recogida de un pedido en el restaurante antes de entregarlo al cliente. Esto permite hacer un seguimiento de cada pedido y verificar que los repartidores cumplan con las instrucciones de entrega.
-
 **Servicio de entrega:** Este servicio conecta el menú seleccionado por el cliente con el proceso de entrega, desde el restaurante hasta el destino del cliente. El sistema debe calcular automáticamente el repartidor más adecuado en función de la distancia, disponibilidad y eficiencia histórica, enviando una notificación al repartidor seleccionado.
 
 **Marcar favorito:** Esta funcionalidad permitirá a los clientes marcar como favoritos ciertos restaurantes durante la búsqueda. Esto les permite crear una lista personalizada de restaurantes preferidos, facilitando el acceso rápido en futuras ocasiones.
@@ -28,7 +26,7 @@ La columna "Backlog" contiene tareas identificadas como esenciales para el proye
  
 **Realizar pedido:** Esta es una de las funcionalidades principales para los clientes, que les permite seleccionar un restaurante, añadir productos del menú a su pedido, y confirmar los detalles de entrega y pago. La implementación de esta funcionalidad también incluirá el cálculo automático del costo total.
 
-**Registrar recogida pedido:** Esta tarea está dirigida a los repartidores y se activa cuando el repartidor recoge el pedido en el restaurante.
+**Registrar recogida pedido:** Esta funcionalidad está destinada a los repartidores, quienes deberán registrar la recogida de un pedido en el restaurante antes de entregarlo al cliente. Esto permite hacer un seguimiento de cada pedido y verificar que los repartidores cumplan con las instrucciones de entrega.
 
 **Registrar entrega al cliente:** Una vez el repartidor haya entregado el pedido, el usuario marcará el pedido como entregado. La actualización en el sistema facilita la generación de métricas sobre la eficiencia del repartidor y la satisfacción del cliente, además de cerrar el proceso de pedido.
 
