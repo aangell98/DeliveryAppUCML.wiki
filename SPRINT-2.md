@@ -58,6 +58,8 @@ La columna "Ready" incluye tareas que están listas para comenzar y que se consi
 
 **Solución de errores de seguridad:** Identificar y solucionar problemas de seguridad en la aplicación, como vulnerabilidades en el proceso de autenticación, manejo de sesiones, y validación de datos en los formularios. Esta tarea es fundamental para proteger la información de los usuarios y asegurar un entorno confiable.
 
+**Documentar proyecto:** Documentar en el wiki GitHub los procesos que se llevan a cabo a lo largo de los diferentes Sprints.
+
 **3. In Progress**
 
 Al inicio del sprint, la columna "In Progress" está vacía, pero se espera que las primeras tareas en ser activadas sean las de autenticación y gestión de roles, seguidas de la aplicación de CSS y configuración de la página de inicio.
