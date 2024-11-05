@@ -62,7 +62,7 @@ La columna "Ready" incluye tareas que están listas para comenzar y que se consi
 
 **3. In Progress**
 
-Al inicio del sprint, la columna "In Progress" está vacía, pero se espera que las primeras tareas en ser activadas sean las de autenticación y gestión de roles, seguidas de la aplicación de CSS y configuración de la página de inicio.
+En esta columna se encuentra el Sprint 2, en el cual se implementara todas las funcionalidades mencionadas anteriormente. 
 
 **4. In Review**
 
@@ -74,6 +74,20 @@ La columna Done se utiliza para registrar todas las tareas que han sido completa
 
 ## **Funcionalidades Desarrolladas**
 
-Hemos conseguido desarrollar la pagina /home, en la cual hemos implementado un buscador para buscar restaurantes y un apartado de restaurantes destacados, en el cual en este Sprint no esta implementada su función la cual se implementará en el Sprint 2. Además hay un botón de iniciar sesión el cual nos lleva a la página de Login, para que se registren o puedan iniciar sesión Clientes, Repartidores y Restaurantes. 
+En este Sprint hemos desarrollado varias funcionalidades para cada rol.
 
-Cada usuario podrás seleccionar su Rol de registro, y esto le llevará a su respectiva página de regsitro. (Registro cliente, Registro repartidor y Registro restaurante). 
+**Funcionalidades del restaurante**
+
+Hemos implementado una página /homeRestaurante, la cual permite al restaurante realizar acciones generales como son: crear menú, crear plato, y/o en su defecto editarlos. Además, cada menú podrá estar compuesto de los platos anteriormente creados. También, hemos barajado la opción de no poder eliminar un plato, cuando este pertenezca a un menú. 
+
+En esta página podemos editar los datos sobre el restaurante, como lo son el nombre y la dirección.
+
+**Funcionalidades del cliente**
+
+Hemos implementado una página /homeCliente en la que se encuentra el buscador del restaurante, con su implementación funcional la cuál no se desarrollo en el Sprint 2. Además tenemos otra sección llamada Restaurantes favoritos, donde aparecerán los restaurantes que ha marcado como favorito el cliente. Desde esta sección el cliente podrá realizar el pedido directamente sin tener que buscar el restaurante. 
+
+Además encontramos otras dos secciones llamadas Pedidos en curso y Pedidos anteriores, donde aparecerán los pedidos que están en curso y una vez marcado como pedido entregado, pasará a la sección Pedidos anteriores.  
+
+Una vez pulsado el boton de Realizar pedido, en el restaurante elegido, nos derivará a la pagina /realizar_pedido, donde aparecerá la información del restaurante junto con los menús disponibles. El cliente podrá añadir al carrito el o los menús deseados pulsando el botón Añadir al carrito. Para proceder al pago del pedido se pulsará sobre el icono del carrito, el cual nos mostrará la información de pedido (menús y total a pagar). Si el cliente está de acuerdo con el pedido pulsará el botón Proceder al pago, que lo redirigirá a la página /pago, en la cual deberá introducir la dirección de entrega junto con el método de pago junto con la información correspondiente. Esta acción terminará pulsando el botón Realizar pedido. 
+
+Además de implementar estas funcionalidades, hemos mejorado funcionalidades del Sprint 1. Una de ellas es el cifrado de contraseñas a la hora de registrarse cualquier cliente, repartidor o restaurante. Esto permite que cuando usuario establezca la contraseña, antes de llegar a la base de datos, esta se cifra de tal forma que solo el propio usuario sabrá cual es la contraseña, como medida de seguridad avanzada. 
