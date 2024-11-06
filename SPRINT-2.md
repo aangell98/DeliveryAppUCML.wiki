@@ -1,6 +1,10 @@
 ## **Inicio del SPRINT 2**
 ![image](https://github.com/user-attachments/assets/d5eb4e6b-3ede-44da-96c8-d94a5c8e1c04)
 
+## **Fin del SPRINT 2**
+![image](https://github.com/user-attachments/assets/b0d9ad27-98c9-4a2c-8fbc-910efb054bda)
+
+
 ## **Sprint 2: Objetivos y Planificación**
 
 ### **Duración:**  
