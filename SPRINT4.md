@@ -1,1 +1,4 @@
+inicio:
+![image](https://github.com/user-attachments/assets/2947ffe8-6fb9-4972-8802-5fa7b2584de1)
+
 Errores @Autowired: @AutoWired es un mecanismo de inyección de dependencias automática proporcionado por Spring. Con este, Spring gestiona la creación e inyección de las dependencias necesarias en los atributos, constructores o métodos de la clase. Aunque fuera de proyectos que usen Spring esta lógica es incorrecta, para nuestro servicio si es valida por tanto todos estos errores, en nuestro servicio en concreto, no lo son.
