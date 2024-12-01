@@ -5,3 +5,8 @@ Errores @Autowired: @AutoWired es un mecanismo de inyección de dependencias aut
 
 ![image](https://github.com/user-attachments/assets/bcb3b33b-1a04-463e-885a-a33d0071bf2e)
 No es necesario implementar seguridad anti-injection ya que es un entorno simulado
+
+mencionar:
+
+Uso de constantes: Definir constantes para valores repetidos para evitar la repetición y facilitar el mantenimiento.
+Métodos auxiliares: Crear métodos auxiliares para configurar objetos comunes como Restaurante, ItemMenu, etc., para reducir la duplicación de código.
