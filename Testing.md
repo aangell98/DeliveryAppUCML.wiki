@@ -2,9 +2,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 
 ![image](https://github.com/user-attachments/assets/2c792b26-9508-421f-90fa-179995e89132)
 
-#GestorClientes:
+# 1. GestorClientes
 
-## 1. buscarRestaurantes
+## 1.1 buscarRestaurantes
 ### Clases de Equivalencia
 - **Código postal válido y restaurantes encontrados.**
 - **Código postal válido pero sin restaurantes asociados.**
@@ -17,8 +17,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Código postal vacío o nulo** genera excepciones.
 - **Base de datos no responde** o lista de restaurantes es nula.
 
+---
 
-## 2. agregarFavorito y eliminarFavorito
+## 1.2 agregarFavorito y eliminarFavorito
 ### Clases de Equivalencia
 - **ID de restaurante válido.**
 - **ID de restaurante inválido (no existe o formato incorrecto).**
@@ -30,8 +31,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Operaciones con IDs inexistentes** generan errores no manejados.
 - **Duplicados en favoritos** o errores al eliminarlos.
 
+---
 
-## 3. listarFavoritos
+## 1.3 listarFavoritos
 ### Clases de Equivalencia
 - **Usuario con favoritos.**
 - **Usuario sin favoritos.**
@@ -40,8 +42,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Usuario no autenticado.**
 - **Error en la capa de acceso a datos.**
 
+---
 
-## 4. obtenerRestaurante
+## 1.4 obtenerRestaurante
 ### Clases de Equivalencia
 - **ID de restaurante válido.**
 - **ID de restaurante inválido.**
@@ -52,8 +55,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 ### Conjeturas de Errores
 - **Restaurante no encontrado** o acceso no autorizado.
 
+---
 
-## 5. obtenerPedidosEnCurso
+## 1.5 obtenerPedidosEnCurso
 ### Clases de Equivalencia
 - **Cliente con pedidos en curso.**
 - **Cliente sin pedidos en curso.**
@@ -62,8 +66,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Error al buscar pedidos.**
 - **Pedido con información incompleta.**
 
+---
 
-## 6. confirmarRecepcion
+## 1.6 confirmarRecepcion
 ### Clases de Equivalencia
 - **Pedido existente** en estado válido para cambiar a entregado.
 - **Pedido inexistente** o en estado no válido.
@@ -72,8 +77,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Pedido no encontrado** genera errores.
 - **Problemas al actualizar la base de datos.**
 
+---
 
-## 7. obtenerPedidosAnteriores
+## 1.7 obtenerPedidosAnteriores
 ### Clases de Equivalencia
 - **Cliente con pedidos anteriores.**
 - **Cliente sin pedidos anteriores.**
@@ -82,8 +88,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Error en la base de datos.**
 - **Información incompleta de pedidos.**
 
+---
 
-## 8. valorarPedido
+## 1.8 valorarPedido
 ### Clases de Equivalencia
 - **Pedido y servicio de entrega válidos.**
 - **Pedido no encontrado** o sin servicio de entrega asociado.
@@ -92,8 +99,9 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Valoración fuera del rango esperado.**
 - **Pedido en estado no válido** para valoración.
 
+---
 
-## 9. guardarDireccion
+## 1.9 guardarDireccion
 ### Clases de Equivalencia
 - **Cliente válido con dirección válida.**
 - **Cliente inexistente.**
@@ -101,11 +109,13 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 ### Conjeturas de Errores
 - **Dirección con datos incompletos** genera errores al guardar.
 
+---
 
-## 10. listarDirecciones
+## 1.10 listarDirecciones
 ### Clases de Equivalencia
 - **Cliente con direcciones.**
 - **Cliente sin direcciones.**
 
 ### Conjeturas de Errores
 - **Cliente no autenticado.**
+
