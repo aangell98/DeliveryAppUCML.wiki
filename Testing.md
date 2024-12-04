@@ -325,4 +325,201 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Repartidor con datos incompletos.**
 - **Repartidor no autenticado.**
 
+## 5. Gestor restaurantes:
+
+### 5.1 Método eliminarMenu
+**Clases de equivalencia:**
+- CE1: menuId corresponde a un menú existente en la base de datos.
+- CE2: menuId no corresponde a un menú en la base de datos.
+- CE3: menuId es null o un valor inválido (ej. negativo).
+
+**Valores límite:**
+- VL1: menuId = 0.
+- VL2: menuId = Long.MAX_VALUE.
+- VL3: menuId tiene un formato no esperado (ej. cadena de texto).
+
+**Conjeturas de errores:**
+- Error en la conexión a la base de datos.
+- La base de datos retorna un error inesperado al intentar eliminar el menú.
+
+---
+
+### 5.2 Método eliminarItemMenu
+**Clases de equivalencia:**
+- CE1: platoId corresponde a un plato existente y puede ser eliminado.
+- CE2: platoId no corresponde a un plato existente.
+- CE3: platoId es null o un valor inválido.
+- CE4: El plato está asociado a un menú y no puede ser eliminado.
+
+**Valores límite:**
+- VL1: platoId = 0.
+- VL2: platoId = Long.MAX_VALUE.
+- VL3: platoId tiene un formato incorrecto (ej. texto).
+
+**Conjeturas de errores:**
+- Restricciones de clave foránea impiden eliminar el plato.
+- Error en la capa DAO o en la base de datos.
+
+---
+
+### 5.3 Método editarRestaurante
+**Clases de equivalencia:**
+- CE1: El restaurante existe y se actualizan correctamente los datos.
+- CE2: El restaurante no existe.
+- CE3: Los datos del restaurante (nombre, dirección) son inválidos o nulos.
+
+**Valores límite:**
+- VL1: Nombre o dirección con longitud 0.
+- VL2: Nombre o dirección con longitud máxima permitida.
+- VL3: ID del restaurante con valor límite (ej. Long.MAX_VALUE).
+
+**Conjeturas de errores:**
+- Error en la validación de datos (ej. nombres demasiado largos).
+- La base de datos no permite la actualización por restricciones de integridad.
+
+---
+
+## 6. Carrito:
+
+### 6.1 Método agregarItem
+**Clases de equivalencia:**
+- Ítem válido (con precio no nulo y positivo).
+- Ítem inválido (precio nulo o negativo).
+
+**Valores límite:**
+- Carrito vacío antes de agregar un ítem.
+- Carrito con un solo ítem vs. varios ítems.
+
+**Conjeturas de errores:**
+- Verificar que el precio del ítem no sea negativo o nulo.
+- Asegurar que el precio total se actualice correctamente al agregar un ítem.
+
+---
+
+### 6.2 Método eliminarItem
+**Clases de equivalencia:**
+- Eliminar un ítem que existe en el carrito.
+- Intentar eliminar un ítem que no existe en el carrito.
+
+**Valores límite:**
+- Carrito vacío.
+- Eliminar el primer ítem, el último ítem o un ítem en medio de la lista.
+
+**Conjeturas de errores:**
+- Verificar que la eliminación de ítems no cause problemas al acceder a la lista (por ejemplo, índices fuera de rango).
+
+---
+
+### 6.3 Método actualizarPrecioTotal
+**Clases de equivalencia:**
+- Carrito con 0, 1 o múltiples ítems.
+
+**Valores límite:**
+- Carrito vacío (debe devolver 0).
+- Carrito con un solo ítem vs. múltiples ítems.
+
+**Conjeturas de errores:**
+- Verificar que se actualice correctamente el precio total cada vez que se agrega o elimina un ítem.
+
+---
+
+### 6.4 Método vaciar
+**Clases de equivalencia:**
+- Carrito vacío.
+- Carrito con varios ítems.
+
+**Valores límite:**
+- Carrito vacío antes de vaciar.
+- Carrito con un solo ítem vs. varios ítems.
+
+**Conjeturas de errores:**
+- Verificar que el carrito se vacíe correctamente sin errores.
+
+---
+
+## 7. Usuario:
+
+### 7.1 Análisis del Método setRole
+El método setRole establece el valor del rol de un usuario asegurándose de que siga el formato "ROLE_". Si el argumento no comienza con "ROLE_", lo antepone.
+
+**Clases de Equivalencia:**
+1. Entrada válida sin prefijo "ROLE_"
+   - Ejemplo: "ADMIN"
+   - Resultado esperado: "ROLE_ADMIN"
+2. Entrada válida con prefijo "ROLE_"
+   - Ejemplo: "ROLE_USER"
+   - Resultado esperado: "ROLE_USER"
+3. Entrada vacía o nula
+   - Ejemplo: "", null
+   - Resultado esperado: Lanza una excepción (IllegalArgumentException).
+4. Entrada con caracteres especiales o no alfanuméricos
+   - Ejemplo: "USER$", "ROLE_123!"
+   - Resultado esperado: La cadena se modifica o mantiene según las reglas.
+
+**Valores Límite:**
+1. Cadena vacía: ""
+2. Cadena con un único carácter: "A", "R"
+3. Cadena con el prefijo incompleto: "ROL", "ROLE"
+4. Cadena extremadamente larga: String con más de 255 caracteres.
+
+**Conjeturas de Errores:**
+1. Cadenas nulas o vacías: El método debe validar entradas nulas o vacías y lanzar una excepción.
+2. Prefijos similares pero incorrectos: Cadenas como "ROLE" (sin guion bajo) deben ser tratadas como no válidas y anteponerse el prefijo.
+3. Cadena mal formada: Caracteres especiales deben ser aceptados, pero no modificados salvo para cumplir con el prefijo.
+
+---
+
+## 8. CartamenuDAO:
+
+### 8.1 Método findAllByRestaurante(Long restauranteId)
+**Clases de equivalencia:**
+- Restaurante con cartas de menú asociadas (valor válido y existente).
+- Restaurante sin cartas de menú asociadas (valor válido pero sin resultados).
+- Restaurante con ID null (valor inválido).
+- Restaurante con ID no existente en la base de datos (valor válido pero inexistente).
+
+**Valores máximos y mínimos:**
+- ID de restaurante en el rango permitido (ej. mínimo 1, máximo Long.MAX_VALUE).
+
+**Conjeturas de errores:**
+- NullPointerException si restauranteId es null.
+- Consulta mal formada.
+
+---
+
+### 8.2 Método eliminarCartaMenuPorId(Long menuId)
+**Clases de equivalencia:**
+- menuId válido con carta asociada (valor válido y existente).
+- menuId válido pero no asociado a ninguna carta (valor válido pero inexistente).
+- menuId nulo (valor inválido).
+
+**Valores máximos y mínimos:**
+- ID de carta en el rango permitido (ej. mínimo 1, máximo Long.MAX_VALUE).
+
+**Conjeturas de errores:**
+- NullPointerException si menuId es null.
+- Error al intentar eliminar una carta no existente.
+
+---
+
+## 9. ClienteDAO:
+
+### 9.1 Método findByUsername(String username)
+
+**Clases de equivalencia:**
+1. username válido y presente en la base de datos → Retorna un Optional<Cliente> con datos.
+2. username válido pero no presente en la base de datos → Retorna un Optional.empty().
+3. username es null → Lanza una excepción o retorna vacío, dependiendo de la implementación.
+4. username es una cadena vacía o solo espacios → Puede comportarse como no encontrado o lanzar excepción, según implementación.
+
+**Valores máximos y mínimos:**
+- Mínimo: username con 1 carácter.
+- Máximo: username con longitud límite razonable (255 caracteres o según restricciones de la base de datos).
+
+**Conjeturas de errores:**
+1. Excepción lanzada si username es null.
+2. Excepción lanzada si username contiene caracteres no válidos o especiales según las reglas de la base de datos.
+3. Comportamiento inesperado si el username es muy largo o vacío.
+
+
 
