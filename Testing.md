@@ -17,7 +17,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Código postal vacío o nulo** genera excepciones.
 - **Base de datos no responde** o lista de restaurantes es nula.
 
----
 
 ## 1.2 agregarFavorito y eliminarFavorito
 ### Clases de Equivalencia
@@ -31,7 +30,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Operaciones con IDs inexistentes** generan errores no manejados.
 - **Duplicados en favoritos** o errores al eliminarlos.
 
----
 
 ## 1.3 listarFavoritos
 ### Clases de Equivalencia
@@ -42,7 +40,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Usuario no autenticado.**
 - **Error en la capa de acceso a datos.**
 
----
 
 ## 1.4 obtenerRestaurante
 ### Clases de Equivalencia
@@ -55,7 +52,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 ### Conjeturas de Errores
 - **Restaurante no encontrado** o acceso no autorizado.
 
----
 
 ## 1.5 obtenerPedidosEnCurso
 ### Clases de Equivalencia
@@ -66,7 +62,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Error al buscar pedidos.**
 - **Pedido con información incompleta.**
 
----
+
 
 ## 1.6 confirmarRecepcion
 ### Clases de Equivalencia
@@ -77,7 +73,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Pedido no encontrado** genera errores.
 - **Problemas al actualizar la base de datos.**
 
----
+
 
 ## 1.7 obtenerPedidosAnteriores
 ### Clases de Equivalencia
@@ -88,7 +84,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Error en la base de datos.**
 - **Información incompleta de pedidos.**
 
----
+
 
 ## 1.8 valorarPedido
 ### Clases de Equivalencia
@@ -99,7 +95,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Valoración fuera del rango esperado.**
 - **Pedido en estado no válido** para valoración.
 
----
+
 
 ## 1.9 guardarDireccion
 ### Clases de Equivalencia
@@ -109,7 +105,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 ### Conjeturas de Errores
 - **Dirección con datos incompletos** genera errores al guardar.
 
----
 
 ## 1.10 listarDirecciones
 ### Clases de Equivalencia
@@ -342,7 +337,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - Error en la conexión a la base de datos.
 - La base de datos retorna un error inesperado al intentar eliminar el menú.
 
----
+
 
 ### 5.2 Método eliminarItemMenu
 **Clases de equivalencia:**
@@ -377,7 +372,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - Error en la validación de datos (ej. nombres demasiado largos).
 - La base de datos no permite la actualización por restricciones de integridad.
 
----
 
 ## 6. Carrito:
 
@@ -394,7 +388,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - Verificar que el precio del ítem no sea negativo o nulo.
 - Asegurar que el precio total se actualice correctamente al agregar un ítem.
 
----
 
 ### 6.2 Método eliminarItem
 **Clases de equivalencia:**
@@ -408,7 +401,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 **Conjeturas de errores:**
 - Verificar que la eliminación de ítems no cause problemas al acceder a la lista (por ejemplo, índices fuera de rango).
 
----
 
 ### 6.3 Método actualizarPrecioTotal
 **Clases de equivalencia:**
@@ -421,7 +413,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 **Conjeturas de errores:**
 - Verificar que se actualice correctamente el precio total cada vez que se agrega o elimina un ítem.
 
----
 
 ### 6.4 Método vaciar
 **Clases de equivalencia:**
@@ -435,7 +426,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 **Conjeturas de errores:**
 - Verificar que el carrito se vacíe correctamente sin errores.
 
----
 
 ## 7. Usuario:
 
@@ -467,7 +457,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 2. Prefijos similares pero incorrectos: Cadenas como "ROLE" (sin guion bajo) deben ser tratadas como no válidas y anteponerse el prefijo.
 3. Cadena mal formada: Caracteres especiales deben ser aceptados, pero no modificados salvo para cumplir con el prefijo.
 
----
 
 ## 8. CartamenuDAO:
 
@@ -485,7 +474,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - NullPointerException si restauranteId es null.
 - Consulta mal formada.
 
----
 
 ### 8.2 Método eliminarCartaMenuPorId(Long menuId)
 **Clases de equivalencia:**
@@ -500,7 +488,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - NullPointerException si menuId es null.
 - Error al intentar eliminar una carta no existente.
 
----
 
 ## 9. ClienteDAO:
 
@@ -543,7 +530,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Si la dirección es `null`, puede lanzar una `IllegalArgumentException`.
 - Si hay problemas con la persistencia, puede fallar con una `PersistenceException`.
 
----
 
 ### 10.2. Método: `findByPedidoId(Long pedidoId)`
 
@@ -565,7 +551,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Si `pedidoId` es `null`, puede lanzar una excepción como `IllegalArgumentException` o `NullPointerException`.
 - Si no se encuentra la dirección asociada, puede lanzar una `NoResultException`.
 
----
 
 ## 11. EntidadDAO
 
@@ -583,7 +568,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Entidad con la cantidad mínima de atributos requeridos.
 - Entidad con el máximo número de atributos y relaciones complejas.
 
----
 
 ### 11.2Método: `update(E entity)`
 
