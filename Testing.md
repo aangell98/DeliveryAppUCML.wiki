@@ -583,7 +583,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Entidad con solo los atributos obligatorios.
 - Entidad compleja con relaciones a múltiples entidades.
 
----
 
 ### 11.3. Método: `delete(E entity)`
 
@@ -598,7 +597,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Entidad con el mínimo número de datos necesarios.
 - Entidad con relaciones asociadas a otras entidades.
 
----
 
 ### 11.4. Método: `select(String id)`
 
@@ -612,7 +610,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - ID mínimo válido, como `"1"`.
 - ID máximo permitido, como `Long.MAX_VALUE`.
 
----
 
 ### 11.5. Método: `findById(Long id)`
 
@@ -626,7 +623,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - ID mínimo permitido: `1`.
 - ID máximo permitido por el esquema de base de datos.
 
----
 
 ### 11.6. Método: `findAll()`
 
@@ -640,7 +636,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - Base de datos vacía.
 - Base de datos con el máximo número de registros permitidos.
 
----
 
 ## 12. GestorBaseDatos
 
@@ -662,7 +657,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - `SQLException`: Por base de datos no disponible o credenciales/URL incorrectas.
 - `NullPointerException`: Si la conexión no se inicializa correctamente.
 
----
 
 ### 12.2. Método: `ejecutarConsulta(String consulta)`
 
@@ -682,7 +676,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - `SQLException`: Si la consulta tiene errores de sintaxis.
 - `NullPointerException`: Si la conexión es `null`.
 
----
 
 ### 12.3. Método: `insert(String sql)`
 
@@ -702,8 +695,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - `SQLException`: Por errores de sintaxis o restricciones.
 - `NullPointerException`: Si la conexión es `null`.
 
----
-
 ### 12.4. Método: `update(String sql)`
 
 #### Clases de equivalencia:
@@ -722,7 +713,6 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 - `SQLException`: Por sentencias SQL incorrectas.
 - `NullPointerException`: Si la conexión es `null`.
 
----
 
 ### 12.5. Método: `desconectar()`
 
@@ -739,6 +729,261 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 #### Conjeturas de errores:
 - `SQLException`: Por errores al cerrar la conexión.
 - `NullPointerException`: Si la conexión es `null`.
+
+## 13. ItemmenuDAO
+
+### 13.1. Método: `findById(Long id)`
+
+#### Clases de equivalencia:
+1. **ID válido:** El id corresponde a un `ItemMenu` existente.
+2. **ID inexistente:** El id no corresponde a ningún `ItemMenu`.
+3. **ID nulo:** El id es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L (en la mayoría de los sistemas, el ID empieza desde 1).
+- **ID máximo permitido:** `Long.MAX_VALUE` (dependiendo del diseño de la base de datos).
+
+#### Conjeturas de errores:
+1. El método lanza una excepción al recibir un `null` como id.
+2. La consulta no encuentra el elemento y retorna un `Optional.empty()`.
+
+
+### 13.2. Método: `eliminarItemMenuPorId(Long platoId)`
+
+#### Clases de equivalencia:
+1. **ID válido y existente:** El `platoId` corresponde a un `ItemMenu` en la base de datos.
+2. **ID válido pero inexistente:** El `platoId` no existe en la base de datos.
+3. **ID nulo:** El `platoId` es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. El método intenta eliminar un elemento inexistente y no realiza ninguna acción.
+2. El método lanza una excepción al recibir un `null` como `platoId`.
+
+
+### 13.3. Método: `obtenerItemsPorRestaurante(Long restauranteId)`
+
+#### Clases de equivalencia:
+1. **Restaurante con ítems:** El `restauranteId` corresponde a un restaurante con ítems asociados.
+2. **Restaurante sin ítems:** El `restauranteId` corresponde a un restaurante sin ítems asociados.
+3. **Restaurante inexistente:** El `restauranteId` no corresponde a ningún restaurante.
+4. **ID nulo:** El `restauranteId` es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. El método retorna una lista vacía para un restaurante sin ítems.
+2. El método lanza una excepción si el `restauranteId` es `null`.
+3. La consulta JPQL no encuentra ningún ítem debido a un error de configuración de la base de datos.
+
+### 13.4. Métodos heredados de `EntidadDAO` (`insert`, `update`, `delete`)
+
+#### Clases de equivalencia:
+1. **Entidad válida:** La entidad `ItemMenu` cumple con todos los requisitos de persistencia.
+2. **Entidad nula:** La entidad es `null`.
+3. **Entidad inválida:** La entidad tiene campos requeridos vacíos o incorrectos.
+
+#### Valores límites:
+- Para entidades válidas:
+  - **Campos de tipo `String`:** Cadenas mínimas (vacías) y máximas (longitud máxima aceptada por la base de datos).
+  - **Campos numéricos (`Long`, `Double`):** Mínimo permitido (`0`) y máximo permitido (`Long.MAX_VALUE` o similar).
+
+#### Conjeturas de errores:
+1. El método lanza una excepción al recibir una entidad nula.
+2. La operación falla debido a restricciones de la base de datos (e.g., claves foráneas).
+3. La entidad ya existe en el caso de `insert`.
+
+## 14. PedidoDAO
+
+### 14.1. Método: `save(Pedido pedido)`
+
+#### Clases de equivalencia:
+1. **Pedido válido:** El objeto `Pedido` tiene todos los atributos requeridos correctamente definidos.
+2. **Pedido nulo:** El objeto `Pedido` es `null`.
+3. **Pedido con atributos inválidos:** Atributos del `Pedido` no cumplen restricciones de la base de datos (e.g., claves foráneas, valores requeridos).
+
+#### Valores límites:
+- **Campos numéricos (IDs, totales, etc.):** `0` (mínimo permitido), valores grandes cercanos a `Long.MAX_VALUE`.
+- **Campos de texto:** Longitud mínima (`""` o `null`) y máxima (longitud definida por la base de datos).
+
+#### Conjeturas de errores:
+1. Excepción al intentar persistir un `Pedido` nulo.
+2. Violación de restricciones en la base de datos por valores inválidos.
+3. Persistencia fallida debido a problemas en la configuración del `EntityManager`.
+
+
+### 14.2. Método: `findPedidosEnCurso(Long clienteId)`
+
+#### Clases de equivalencia:
+1. **Cliente con pedidos en curso:** El cliente tiene pedidos en estados distintos de `ENTREGADO`.
+2. **Cliente sin pedidos en curso:** El cliente no tiene pedidos en curso.
+3. **Cliente inexistente:** No existe ningún cliente con el `clienteId` proporcionado.
+4. **ID de cliente nulo:** El `clienteId` es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L (asumiendo que los IDs empiezan desde 1).
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. Excepción si `clienteId` es `null`.
+2. Retorno de una lista vacía si no hay pedidos en curso.
+3. Error de consulta por mal uso del parámetro `estadoEntregado`.
+
+
+### 14.3. Método: `buscarporid(Long id)`
+
+#### Clases de equivalencia:
+1. **ID válido:** El id corresponde a un pedido existente.
+2. **ID inexistente:** El id no corresponde a ningún pedido.
+3. **ID nulo:** El id es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. El método retorna un `Optional.empty()` si el id no existe.
+2. El método lanza una excepción si `id` es `null`.
+
+
+### 14.4. Método: `findPedidosEntregados(Long clienteId)`
+
+#### Clases de equivalencia:
+1. **Cliente con pedidos entregados:** El cliente tiene pedidos con estado `ENTREGADO`.
+2. **Cliente sin pedidos entregados:** El cliente no tiene pedidos con estado `ENTREGADO`.
+3. **Cliente inexistente:** No existe ningún cliente con el `clienteId` proporcionado.
+4. **ID de cliente nulo:** El `clienteId` es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. El método retorna una lista vacía si no hay pedidos entregados.
+2. Excepción si el `clienteId` es `null`.
+
+
+### 14.5. Método: `findPedidosPagados()`
+
+#### Clases de equivalencia:
+1. **Existen pedidos pagados:** La base de datos tiene pedidos con estado `PAGADO`.
+2. **No existen pedidos pagados:** No hay pedidos con estado `PAGADO`.
+
+#### Valores límites:
+- **Este método no depende de parámetros, por lo que no hay valores límite.**
+
+#### Conjeturas de errores:
+1. Retorno de una lista vacía si no hay pedidos pagados.
+2. Error en la consulta si el valor `EstadoPedido.PAGADO` no está correctamente definido o configurado.
+
+## 15. RepartidorDAO
+
+### 15.1. Método: `findAllIds()`
+
+#### Clases de equivalencia:
+1. **Existen IDs de repartidores:** La tabla `repartidor` tiene registros, y el método devuelve una lista de IDs.
+2. **No existen IDs de repartidores:** La tabla `repartidor` está vacía, y el método devuelve una lista vacía.
+
+#### Valores límites:
+- **Cantidad mínima de IDs:** 0 (cuando no hay registros en la tabla).
+- **Cantidad máxima de IDs:** Gran cantidad de registros (simular carga con miles de IDs).
+
+#### Conjeturas de errores:
+1. El método lanza una excepción si hay un error en la consulta SQL nativa.
+2. El método retorna `null` en lugar de una lista vacía.
+3. La consulta SQL contiene errores de sintaxis o referencia a una tabla incorrecta.
+
+
+### 15.2. Método: `findByUsername(String username)`
+
+#### Clases de equivalencia:
+1. **Usuario válido y existente:** El `username` corresponde a un usuario existente, y el método devuelve un `Optional<Repartidor>` con el repartidor correspondiente.
+2. **Usuario válido pero inexistente:** El `username` no corresponde a ningún usuario, y el método devuelve un `Optional.empty()`.
+3. **Username nulo:** El método lanza una excepción (`IllegalArgumentException`) porque no se permite un parámetro nulo.
+
+#### Valores límites:
+- **Longitud mínima del `username`:** Cadena vacía o un único carácter.
+- **Longitud máxima del `username`:** Depende del esquema de base de datos (e.g., 255 caracteres).
+
+#### Conjeturas de errores:
+1. El método lanza una excepción si el parámetro `username` es `null`.
+2. La consulta JPQL falla debido a un error de sintaxis o configuración.
+3. El método retorna una lista en lugar de un `Optional` al usar `getResultList`.
+
+
+## 16. RestauranteDAO
+
+### 16.1. Método: `findByUsuario(Usuario usuario)`
+
+#### Clases de equivalencia:
+1. **Usuario válido y existente:** El `Usuario` corresponde a un `Restaurante` asociado.
+2. **Usuario válido pero inexistente:** El `Usuario` no tiene un `Restaurante` asociado.
+3. **Usuario nulo:** El parámetro `usuario` es `null`.
+
+#### Valores límites:
+- **Nombre de usuario mínimo válido:** Un carácter ("a").
+- **Nombre de usuario máximo válido:** Longitud máxima permitida en la base de datos (e.g., 255 caracteres).
+
+#### Conjeturas de errores:
+1. Excepción si `usuario` es `null`.
+2. Retorno de `Optional.empty()` si no se encuentra ningún `Restaurante`.
+3. Error en la consulta JPQL debido a mal uso del parámetro.
+
+
+### 16.2. Método: `findByCodigoPostal(String codigoPostal)`
+
+#### Clases de equivalencia:
+1. **Código postal válido con restaurantes asociados:** Hay restaurantes con direcciones que contienen el código postal.
+2. **Código postal válido sin restaurantes asociados:** No hay restaurantes que coincidan con el código postal.
+3. **Código postal nulo o vacío:** El parámetro es `null` o una cadena vacía.
+
+#### Valores límites:
+- **Código postal mínimo válido:** Longitud mínima aceptada (1 carácter).
+- **Código postal máximo válido:** Longitud máxima permitida en la base de datos (e.g., 10 caracteres).
+
+#### Conjeturas de errores:
+1. Excepción si el código postal es `null`.
+2. Error de consulta si el formato de la dirección en la base de datos no es consistente.
+
+
+### 16.3. Método: `findCartasMenuByRestauranteId(Long restauranteId)`
+
+#### Clases de equivalencia:
+1. **ID de restaurante válido con cartas asociadas:** Hay cartas de menú asociadas al restaurante.
+2. **ID de restaurante válido sin cartas asociadas:** No hay cartas de menú asociadas.
+3. **ID de restaurante inexistente:** No existe un restaurante con el `restauranteId` proporcionado.
+4. **ID de restaurante nulo:** El parámetro `restauranteId` es `null`.
+
+#### Valores límites:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de errores:
+1. Excepción si `restauranteId` es `null`.
+2. Retorno de una lista vacía si no hay cartas asociadas.
+3. Error en la consulta JPQL por mal uso del parámetro `restauranteId`.
+
+
+### 16.4. Método: `obtenerRestaurantesAleatorios(int cantidad)`
+
+#### Clases de equivalencia:
+1. **Cantidad válida con suficientes restaurantes:** Hay más o igual restaurantes disponibles que la cantidad solicitada.
+2. **Cantidad válida con insuficientes restaurantes:** Hay menos restaurantes disponibles que la cantidad solicitada.
+3. **Cantidad negativa o 0:** La cantidad solicitada no es válida.
+
+#### Valores límites:
+- **Cantidad mínima válida:** 1.
+- **Cantidad máxima:** Gran número (e.g., 1000).
+
+#### Conjeturas de errores:
+1. Excepción si la cantidad solicitada es 0 o negativa.
+2. Retorno de una lista vacía si no hay restaurantes disponibles.
+3. Error en la consulta JPQL debido a problemas con la función `RAND()`.
 
 
 
