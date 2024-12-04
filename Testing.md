@@ -2,7 +2,7 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 
 ![image](https://github.com/user-attachments/assets/2c792b26-9508-421f-90fa-179995e89132)
 
-**GestorClientes:**
+#GestorClientes:
 
 ## 1. buscarRestaurantes
 ### Clases de Equivalencia
