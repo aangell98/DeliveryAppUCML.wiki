@@ -985,5 +985,459 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 2. Retorno de una lista vacía si no hay restaurantes disponibles.
 3. Error en la consulta JPQL debido a problemas con la función `RAND()`.
 
+## 17. ServicioEntregaDAO
+
+### 17.1. Método: `findByPedidoId(Long pedidoId)`
+
+#### Clases de Equivalencia:
+1. **ID válido y existente:** El `pedidoId` corresponde a un pedido con un servicio de entrega asociado.
+2. **ID válido pero inexistente:** El `pedidoId` no tiene un servicio de entrega asociado.
+3. **ID nulo:** El `pedidoId` es `null`.
+
+#### Valores Límite:
+- **ID mínimo válido:** 1L (suponiendo que los IDs comienzan desde 1).
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de Errores:
+1. Excepción si `pedidoId` es `null`.
+2. Retorno de un `Optional.empty()` si no se encuentra un servicio de entrega asociado.
+3. Error de consulta debido a un mal uso del parámetro en JPQL.
 
 
+### 17.2. Método: `findByEstado(EstadoPedido estado)`
+
+#### Clases de Equivalencia:
+1. **Estado válido con servicios asociados:** El estado corresponde a servicios de entrega en la base de datos.
+2. **Estado válido sin servicios asociados:** No hay servicios con ese estado.
+3. **Estado nulo:** El parámetro `estado` es `null`.
+
+#### Valores Límite:
+- **Todos los valores del enum `EstadoPedido`:** Se deben cubrir todos los posibles valores definidos en el enum, como `PAGADO`, `RECOGIDO`, `ENTREGADO`, etc.
+
+#### Conjeturas de Errores:
+1. El método retorna una lista vacía si no hay servicios con el estado dado.
+2. Excepción si el parámetro `estado` es `null`.
+3. Error en JPQL si el estado no está correctamente definido en la consulta.
+
+
+### 17.3. Método: `findByRepartidorId(Long repartidorId)`
+
+#### Clases de Equivalencia:
+1. **ID válido con servicios asociados:** El `repartidorId` tiene servicios de entrega asignados.
+2. **ID válido sin servicios asociados:** No hay servicios asignados a ese `repartidorId`.
+3. **ID inexistente:** El `repartidorId` no corresponde a ningún repartidor.
+4. **ID nulo:** El `repartidorId` es `null`.
+
+#### Valores Límite:
+- **ID mínimo válido:** 1L.
+- **ID máximo permitido:** `Long.MAX_VALUE`.
+
+#### Conjeturas de Errores:
+1. Excepción si `repartidorId` es `null`.
+2. El método retorna una lista vacía si no hay servicios asignados.
+3. Error en JPQL si el parámetro no está correctamente definido.
+
+
+## 18. UsuarioDAO
+
+### 18.1. Método: `encontrarUser(String username)`
+
+#### Clases de Equivalencia:
+1. **Username válido y existente:** El `username` corresponde a un usuario registrado en la base de datos.
+2. **Username válido pero inexistente:** El `username` no corresponde a ningún usuario.
+3. **Username nulo o vacío:** El parámetro `username` es `null` o una cadena vacía.
+
+#### Valores Límite:
+- **Longitud mínima del `username`:** Cadena vacía o un carácter.
+- **Longitud máxima del `username`:** Longitud máxima definida en la base de datos (e.g., 255 caracteres).
+
+#### Conjeturas de Errores:
+1. Excepción si `username` es `null` o vacío.
+2. Retorno de `Optional.empty()` si no se encuentra un usuario.
+3. Error en JPQL debido a mal uso del parámetro `username`.
+
+
+### 18.2. Método: `getRole(String username)`
+
+#### Clases de Equivalencia:
+1. **Username válido y existente:** El `username` corresponde a un usuario con un rol definido.
+2. **Username válido pero inexistente:** El `username` no corresponde a ningún usuario.
+3. **Username nulo o vacío:** El parámetro `username` es `null` o una cadena vacía.
+
+#### Valores Límite:
+- **Longitud mínima del `username`:** Cadena vacía o un carácter.
+- **Longitud máxima del `username`:** Longitud máxima definida en la base de datos (e.g., 255 caracteres).
+
+#### Conjeturas de Errores:
+1. Excepción si `username` es `null` o vacío.
+2. Error si el usuario no tiene un rol asignado en la base de datos.
+3. Error en JPQL debido a un mal uso del parámetro `username`.
+
+
+## 19. IUBúsqueda
+
+### 19.1. Método: `buscarRestaurantesPorCodigoPostal(String codigoPostal)`
+
+#### Clases de Equivalencia:
+1. **Código postal válido y existente:** El código postal corresponde a una región con restaurantes disponibles.
+2. **Código postal válido pero sin restaurantes:** El código postal es válido pero no hay restaurantes asociados a esa área.
+3. **Código postal inválido:** El código postal tiene un formato incorrecto (e.g., "abcd1234").
+4. **Código postal nulo o vacío:** El parámetro `codigoPostal` es `null` o una cadena vacía.
+
+#### Valores Límite:
+- **Longitud mínima:** Código postal con solo 1 carácter (o incluso vacío).
+- **Longitud máxima:** Código postal de longitud máxima válida en la base de datos o formato esperado (por ejemplo, 5 dígitos o más si se permite).
+
+#### Conjeturas de Errores:
+1. Excepción si el código postal es `null` o vacío.
+2. Excepción si el formato del código postal es incorrecto.
+3. Devuelve una lista vacía si no hay restaurantes asociados al código postal.
+
+
+### 19.2. Método: `marcarFavorito(Long idRestaurante)`
+
+#### Clases de Equivalencia:
+1. **ID de restaurante válido y existente:** El restaurante con el ID proporcionado existe en la base de datos.
+2. **ID de restaurante válido pero inexistente:** El restaurante con el ID proporcionado no existe en la base de datos.
+3. **ID de restaurante nulo:** El parámetro `idRestaurante` es `null` o no se ha proporcionado un valor.
+4. **Cliente válido:** El cliente está autenticado y existe en la base de datos.
+5. **Cliente no encontrado:** El cliente no existe en la base de datos (puede ser que el ID de cliente no esté disponible o el cliente no esté autenticado).
+
+#### Valores Límite:
+- **ID mínimo:** El ID es 1L (el primer ID válido de restaurante).
+- **ID máximo:** El ID más alto permitido por el sistema (dependiendo de la base de datos, por ejemplo, el último restaurante registrado).
+
+#### Conjeturas de Errores:
+1. Excepción si el restaurante no existe.
+2. Excepción si el cliente no está autenticado o no se encuentra.
+3. El cliente ya tiene este restaurante en sus favoritos (es posible que se maneje como una excepción o una no acción).
+4. Error si el `idRestaurante` es `null`.
+
+
+
+### 19.3. Método: `desmarcarFavorito(Long idRestaurante)`
+
+#### Clases de Equivalencia:
+1. **ID de restaurante válido y existente en los favoritos:** El restaurante está en la lista de favoritos del cliente.
+2. **ID de restaurante válido pero no está en los favoritos:** El restaurante no está en la lista de favoritos del cliente.
+3. **ID de restaurante nulo o vacío:** El parámetro `idRestaurante` es `null` o no se ha proporcionado.
+
+#### Valores Límite:
+- **ID mínimo:** El ID es 1L (el primer restaurante en la lista de favoritos).
+- **ID máximo:** El ID más alto del restaurante almacenado en los favoritos del cliente.
+
+#### Conjeturas de Errores:
+1. Excepción si el restaurante no está en los favoritos del cliente.
+2. Excepción si el `idRestaurante` es `null` o no válido.
+3. Excepción si el cliente no está autenticado o no se encuentra en la base de datos.
+
+
+
+### 19.4. Método: `listarFavoritos()`
+
+#### Clases de Equivalencia:
+1. **Cliente con favoritos:** El cliente tiene uno o más restaurantes en su lista de favoritos.
+2. **Cliente sin favoritos:** El cliente no tiene restaurantes en su lista de favoritos.
+3. **Cliente no autenticado:** El cliente no está autenticado o no existe en la base de datos.
+
+#### Valores Límite:
+- **Número mínimo de favoritos:** 0 (el cliente no tiene favoritos).
+- **Número máximo de favoritos:** El número máximo de restaurantes que el cliente puede tener en la lista de favoritos (esto puede depender de la implementación de la base de datos).
+
+#### Conjeturas de Errores:
+1. Excepción si el cliente no está autenticado o no se encuentra en la base de datos.
+2. Devuelve una lista vacía si no se tienen favoritos.
+
+
+### 19.5. Método: `obtenerRestaurante(Long restauranteId)`
+
+#### Clases de Equivalencia:
+1. **ID de restaurante válido y existente:** El restaurante con el ID proporcionado existe en la base de datos.
+2. **ID de restaurante válido pero inexistente:** El restaurante con el ID proporcionado no existe en la base de datos.
+3. **ID de restaurante nulo o vacío:** El parámetro `restauranteId` es `null` o no se ha proporcionado.
+
+#### Valores Límite:
+- **ID mínimo:** El ID más pequeño permitido, por ejemplo, el primer restaurante creado.
+- **ID máximo:** El ID máximo válido según la base de datos.
+
+#### Conjeturas de Errores:
+1. Excepción si el restaurante no existe.
+2. Excepción si el `restauranteId` es `nulo` o vacío.
+3. Excepción si el restaurante no tiene menús disponibles.
+
+### 19.6. Método: `obtenerRestaurantesDestacados()`
+
+#### Clases de Equivalencia:
+1. **Restaurantes destacados disponibles:** Hay al menos 4 restaurantes destacados en la base de datos.
+2. **Restaurantes destacados no disponibles:** No hay suficientes restaurantes destacados disponibles.
+
+#### Valores Límite:
+- **Número mínimo de restaurantes destacados:** 4 (se obtienen 4 restaurantes aleatorios).
+- **Número máximo de restaurantes destacados:** El máximo disponible, que podría estar limitado por el tamaño de la base de datos.
+
+#### Conjeturas de Errores:
+1. Excepción si no hay restaurantes destacados suficientes.
+2. Excepción si se produce un error al intentar obtener restaurantes aleatorios.
+
+
+### 19.7. Método: `obtenerClienteActual()`
+
+#### Clases de Equivalencia:
+1. **Cliente autenticado:** El cliente está autenticado correctamente en el sistema.
+2. **Cliente no autenticado:** El cliente no está autenticado (por ejemplo, no hay usuario en el contexto de seguridad).
+
+#### Valores Límite:
+- **Longitud mínima:** No aplica directamente, pero si se requiere una longitud, el nombre de usuario debe tener al menos un carácter.
+- **Longitud máxima:** Depende de las restricciones de la base de datos o del sistema de autenticación.
+
+#### Conjeturas de Errores:
+1. Excepción si el cliente no está autenticado.
+2. Excepción si el cliente no existe en la base de datos.
+3. Excepción si el `username` obtenido no está presente en la base de datos.
+
+## 20. IUEdicionMenu
+
+### 20.1. Método: `editarRestaurante(Restaurante restaurante)`
+
+#### Clases de Equivalencia:
+1. **Restaurante válido y existente:** El restaurante con el ID proporcionado existe en la base de datos.
+2. **Restaurante válido pero inexistente:** El restaurante con el ID proporcionado no existe en la base de datos.
+3. **Restaurante con campos válidos:** Los campos del restaurante (nombre, dirección) son válidos.
+4. **Restaurante con campos inválidos:** Los campos del restaurante contienen valores inválidos o vacíos.
+5. **Restaurante nulo:** El parámetro `restaurante` es `null`.
+
+#### Valores Límite:
+- **ID mínimo de restaurante:** El restaurante tiene el ID más bajo posible (por ejemplo, 1).
+- **ID máximo de restaurante:** El restaurante tiene el ID más alto permitido por la base de datos.
+- **Longitud mínima para nombre y dirección:** 1 carácter.
+- **Longitud máxima para nombre y dirección:** Depende de la base de datos, por ejemplo, 255 caracteres.
+
+#### Conjeturas de Errores:
+1. Excepción si el restaurante no existe en la base de datos.
+2. Excepción si el objeto `restaurante` es `null`.
+3. Error si se proporcionan valores inválidos o vacíos para los campos nombre o dirección.
+4. Error si hay un problema al realizar la actualización en la base de datos.
+
+
+### 20.2. Método: `editarCartaMenu(CartaMenu cartaMenu)`
+
+#### Clases de Equivalencia:
+1. **Carta de menú válida y existente:** La carta de menú con el ID proporcionado existe en la base de datos.
+2. **Carta de menú válida pero inexistente:** La carta de menú con el ID proporcionado no existe en la base de datos.
+3. **Carta de menú con campos válidos:** Los campos de la carta de menú (nombre, descripción, items) son válidos.
+4. **Carta de menú con campos inválidos:** Los campos de la carta de menú contienen valores inválidos o vacíos.
+5. **Carta de menú nula:** El parámetro `cartaMenu` es `null`.
+
+#### Valores Límite:
+- **ID mínimo de carta de menú:** El ID más bajo de la carta de menú disponible (por ejemplo, 1).
+- **ID máximo de carta de menú:** El ID más alto disponible en la base de datos.
+- **Longitud mínima para nombre y descripción:** 1 carácter.
+- **Longitud máxima para nombre y descripción:** Según la base de datos, por ejemplo, 255 caracteres.
+- **Número mínimo de items:** 0 (sin items).
+- **Número máximo de items:** Depende de la base de datos o las restricciones del sistema.
+
+#### Conjeturas de Errores:
+1. Excepción si la carta de menú no existe en la base de datos.
+2. Excepción si el objeto `cartaMenu` es `null`.
+3. Error si los campos nombre, descripción o items son inválidos.
+4. Error si hay un problema al realizar la actualización en la base de datos.
+
+
+### 20.3. Método: `editarItemMenu(ItemMenu itemMenu)`
+
+#### Clases de Equivalencia:
+1. **Item de menú válido y existente:** El item de menú con el ID proporcionado existe en la base de datos.
+2. **Item de menú válido pero inexistente:** El item de menú con el ID proporcionado no existe en la base de datos.
+3. **Item de menú con campos válidos:** Los campos del item de menú (nombre, descripción, precio) son válidos.
+4. **Item de menú con campos inválidos:** Los campos del item de menú contienen valores inválidos o vacíos.
+5. **Item de menú nulo:** El parámetro `itemMenu` es `null`.
+
+#### Valores Límite:
+- **ID mínimo de item de menú:** El ID más bajo de los items de menú disponibles (por ejemplo, 1).
+- **ID máximo de item de menú:** El ID más alto disponible en la base de datos.
+- **Longitud mínima para nombre y descripción:** 1 carácter.
+- **Longitud máxima para nombre y descripción:** Según la base de datos, por ejemplo, 255 caracteres.
+- **Precio mínimo:** El precio no puede ser negativo o cero.
+- **Precio máximo:** El precio máximo permitido según las restricciones del sistema.
+
+#### Conjeturas de Errores:
+1. Excepción si el item de menú no existe en la base de datos.
+2. Excepción si el objeto `itemMenu` es `null`.
+3. Error si los campos nombre, descripción, o precio son inválidos o están vacíos.
+4. Error si el precio es un valor negativo o no válido.
+5. Error si hay un problema al realizar la actualización en la base de datos.
+
+
+## 21. IULogin
+
+### 21.1. Método: `login`
+
+#### Clases de Equivalencia:
+1. **Entrada Válida:**
+   - Usuario y contraseña correctos (autenticación exitosa).
+   - El usuario tiene un rol válido: CLIENTE, REPARTIDOR, RESTAURANTE.
+2. **Entrada Inválida:**
+   - Usuario incorrecto.
+   - Contraseña incorrecta.
+   - Rol desconocido (no pertenece a CLIENTE, REPARTIDOR ni RESTAURANTE).
+   - Usuario con un rol que no tiene el prefijo `ROLE_`.
+
+#### Valores Límite:
+- **Usuario:** El tamaño máximo de un nombre de usuario debe ser razonable (ejemplo: 255 caracteres).
+- **Contraseña:** Contraseña de longitud mínima y máxima, por ejemplo, mínimo 6 caracteres, máximo 20.
+
+#### Conjeturas de Error:
+1. Si el sistema no valida correctamente el rol del usuario y no le asigna un valor con el prefijo `ROLE_`, se debería devolver un error.
+
+#### Casos de prueba:
+- **Positivos:**
+  1. Usuario con rol CLIENTE y credenciales correctas.
+  2. Usuario con rol REPARTIDOR y credenciales correctas.
+  3. Usuario con rol RESTAURANTE y credenciales correctas.
+- **Negativos:**
+  1. Usuario con nombre de usuario incorrecto.
+  2. Contraseña incorrecta.
+  3. Rol desconocido.
+  4. Usuario con rol sin el prefijo `ROLE_`.
+  5. Longitud de usuario o contraseña fuera del rango permitido.
+
+
+### 21.2. Método: `registroCliente`
+
+#### Clases de Equivalencia:
+1. **Entrada Válida:**
+   - Usuario y contraseña válidos, datos del cliente completos.
+2. **Entrada Inválida:**
+   - El nombre de usuario ya existe en la base de datos.
+
+#### Valores Límite:
+- **Nombre de usuario:** Longitud mínima y máxima permitida.
+- **DNI del cliente:** Validez del formato del DNI.
+
+#### Conjeturas de Error:
+1. Si el nombre de usuario ya existe, el sistema debería dar un mensaje de error indicando que no se puede registrar el cliente.
+
+#### Casos de prueba:
+- **Positivos:**
+  1. Registro de cliente con un nombre de usuario válido, contraseña válida, y datos del cliente completos.
+- **Negativos:**
+  1. Intento de registro con un nombre de usuario que ya existe en la base de datos.
+  2. Datos faltantes del cliente (nombre, apellido, DNI).
+
+
+### 21.3. Método: `registroRepartidor`
+
+#### Clases de Equivalencia:
+1. **Entrada Válida:**
+   - Usuario y contraseña válidos, datos del repartidor completos.
+2. **Entrada Inválida:**
+   - El nombre de usuario ya existe.
+
+#### Valores Límite:
+- **DNI del repartidor:** Validez del formato del DNI.
+
+#### Conjeturas de Error:
+1. El nombre de usuario ya existe, lo que causaría que no se registre el repartidor.
+
+#### Casos de prueba:
+- **Positivos:**
+  1. Registro de repartidor con un nombre de usuario válido, contraseña válida, y datos del repartidor completos.
+- **Negativos:**
+  1. Intento de registro con un nombre de usuario que ya existe en la base de datos.
+  2. Datos faltantes del repartidor (nombre, apellido, DNI).
+
+
+### 21.4. Método: `registroRestaurante`
+
+#### Clases de Equivalencia:
+1. **Entrada Válida:**
+   - Usuario y contraseña válidos, datos del restaurante completos.
+2. **Entrada Inválida:**
+   - El nombre de usuario ya existe.
+
+#### Valores Límite:
+- **Nombre del restaurante:** Longitud máxima permitida para el nombre.
+- **Dirección del restaurante:** Validación de la dirección (mínimo 10 caracteres).
+
+#### Conjeturas de Error:
+1. El nombre de usuario ya existe, lo que causaría que no se registre el restaurante.
+
+#### Casos de prueba:
+- **Positivos:**
+  1. Registro de restaurante con un nombre de usuario válido, contraseña válida, y datos del restaurante completos.
+- **Negativos:**
+  1. Intento de registro con un nombre de usuario que ya existe en la base de datos.
+  2. Datos faltantes del restaurante (nombre, dirección).
+
+
+### 21.5. Método: `home`
+
+#### Clases de Equivalencia:
+1. **Entrada Válida:**
+   - Se muestran correctamente los restaurantes destacados en la página de inicio.
+
+#### Casos de prueba:
+- **Positivos:**
+  1. Verificación de que la página muestra correctamente los restaurantes destacados.
+- **Negativos:**
+  1. No se muestran restaurantes si hay un error en la base de datos o en la lógica del backend.
+
+## 22. Pedido
+
+### 22.1. Método: `obtenerPedidosEnCurso`
+
+#### Clases de equivalencia:
+1. Cliente con pedidos en curso.
+2. Cliente sin pedidos en curso.
+3. Cliente con ID inexistente en la base de datos.
+
+#### Valores límite:
+1. **Cliente ID = null** (debería lanzar una excepción).
+2. **Cliente con ID válido, pero con una lista vacía de pedidos.**
+3. **Cliente con una lista muy grande de pedidos.**
+
+
+### 22.2. Método: `obtenerPedidoPorId`
+
+#### Clases de equivalencia:
+1. Pedido existe en la base de datos.
+2. Pedido no existe en la base de datos.
+
+#### Valores límite:
+1. **ID del pedido = null** (debería lanzar una excepción).
+2. **Pedido con un ID muy grande o muy pequeño.**
+
+
+### 22.3. Método: `obtenerServicioEntregaPorPedido`
+
+#### Clases de equivalencia:
+1. Pedido tiene un servicio de entrega asociado.
+2. Pedido no tiene un servicio de entrega asociado.
+3. Pedido con ID inexistente.
+
+#### Valores límite:
+1. **ID del pedido = null** (debería lanzar una excepción).
+
+
+### 22.4. Método: `marcarPedidoComoEntregado`
+
+#### Clases de equivalencia:
+1. Pedido existe y puede ser marcado como entregado.
+2. Pedido no existe (debería lanzar una excepción).
+3. Pedido ya entregado (debería mantenerse sin cambios).
+
+#### Valores límite:
+1. **ID del pedido = null** (debería lanzar una excepción).
+
+
+### 22.5. Método: `obtenerPedidosEntregados`
+
+#### Clases de equivalencia:
+1. Cliente tiene pedidos entregados.
+2. Cliente no tiene pedidos entregados.
+3. Cliente con ID inexistente.
+
+#### Valores límite:
+1. **Cliente ID = null** (debería lanzar una excepción).
+2. **Cliente con una lista vacía de pedidos.**
+3. **Cliente con una lista muy grande de pedidos.**
