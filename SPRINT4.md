@@ -10,3 +10,5 @@ mencionar:
 
 Uso de constantes: Definir constantes para valores repetidos para evitar la repetición y facilitar el mantenimiento.
 Métodos auxiliares: Crear métodos auxiliares para configurar objetos comunes como Restaurante, ItemMenu, etc., para reducir la duplicación de código.
+
+![image](https://github.com/user-attachments/assets/3471d35f-7189-4060-bb67-4e247917f414)
