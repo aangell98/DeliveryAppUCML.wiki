@@ -4,7 +4,6 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 
 **GestorClientes:**
 
-Métodos a analizar:
 ## 1. buscarRestaurantes
 ### Clases de Equivalencia
 - **Código postal válido y restaurantes encontrados.**
@@ -18,7 +17,6 @@ Métodos a analizar:
 - **Código postal vacío o nulo** genera excepciones.
 - **Base de datos no responde** o lista de restaurantes es nula.
 
----
 
 ## 2. agregarFavorito y eliminarFavorito
 ### Clases de Equivalencia
@@ -32,7 +30,6 @@ Métodos a analizar:
 - **Operaciones con IDs inexistentes** generan errores no manejados.
 - **Duplicados en favoritos** o errores al eliminarlos.
 
----
 
 ## 3. listarFavoritos
 ### Clases de Equivalencia
@@ -43,7 +40,6 @@ Métodos a analizar:
 - **Usuario no autenticado.**
 - **Error en la capa de acceso a datos.**
 
----
 
 ## 4. obtenerRestaurante
 ### Clases de Equivalencia
@@ -56,7 +52,6 @@ Métodos a analizar:
 ### Conjeturas de Errores
 - **Restaurante no encontrado** o acceso no autorizado.
 
----
 
 ## 5. obtenerPedidosEnCurso
 ### Clases de Equivalencia
@@ -67,7 +62,6 @@ Métodos a analizar:
 - **Error al buscar pedidos.**
 - **Pedido con información incompleta.**
 
----
 
 ## 6. confirmarRecepcion
 ### Clases de Equivalencia
@@ -78,7 +72,6 @@ Métodos a analizar:
 - **Pedido no encontrado** genera errores.
 - **Problemas al actualizar la base de datos.**
 
----
 
 ## 7. obtenerPedidosAnteriores
 ### Clases de Equivalencia
@@ -89,7 +82,6 @@ Métodos a analizar:
 - **Error en la base de datos.**
 - **Información incompleta de pedidos.**
 
----
 
 ## 8. valorarPedido
 ### Clases de Equivalencia
@@ -100,7 +92,6 @@ Métodos a analizar:
 - **Valoración fuera del rango esperado.**
 - **Pedido en estado no válido** para valoración.
 
----
 
 ## 9. guardarDireccion
 ### Clases de Equivalencia
@@ -110,7 +101,6 @@ Métodos a analizar:
 ### Conjeturas de Errores
 - **Dirección con datos incompletos** genera errores al guardar.
 
----
 
 ## 10. listarDirecciones
 ### Clases de Equivalencia
