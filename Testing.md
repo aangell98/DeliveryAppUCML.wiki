@@ -521,5 +521,240 @@ El método setRole establece el valor del rol de un usuario asegurándose de que
 2. Excepción lanzada si username contiene caracteres no válidos o especiales según las reglas de la base de datos.
 3. Comportamiento inesperado si el username es muy largo o vacío.
 
+## 10. DirecciónDAO
+
+### 10.1. Método: `save(Direccion direccion)`
+
+#### Clases de equivalencia:
+- Direcciones válidas:
+  - Todos los campos requeridos están presentes y cumplen con las restricciones de la entidad.
+- Direcciones nulas o inválidas:
+  - La dirección es `null` o alguno de los campos viola las restricciones de la base de datos.
+- Direcciones con campos opcionales ausentes:
+  - Solo los campos obligatorios están presentes.
+
+#### Valores máximos y mínimos:
+- Dirección con valores mínimos:
+  - Longitudes de cadenas mínimas y valores numéricos en su límite inferior.
+- Dirección con valores máximos:
+  - Longitudes de cadenas máximas y valores numéricos en su límite superior.
+
+#### Conjeturas de errores:
+- Si la dirección es `null`, puede lanzar una `IllegalArgumentException`.
+- Si hay problemas con la persistencia, puede fallar con una `PersistenceException`.
+
+---
+
+### 10.2. Método: `findByPedidoId(Long pedidoId)`
+
+#### Clases de equivalencia:
+- `pedidoId` válido y existente:
+  - El método retorna la dirección asociada.
+- `pedidoId` válido pero inexistente:
+  - No se encuentra una dirección asociada y puede devolver `null` o lanzar una excepción.
+- `pedidoId` nulo o negativo:
+  - Genera un comportamiento inesperado o lanza una excepción.
+
+#### Valores máximos y mínimos:
+- `pedidoId` mínimo:
+  - `0` o `1`, dependiendo del contexto del negocio.
+- `pedidoId` máximo:
+  - El valor máximo permitido por el sistema.
+
+#### Conjeturas de errores:
+- Si `pedidoId` es `null`, puede lanzar una excepción como `IllegalArgumentException` o `NullPointerException`.
+- Si no se encuentra la dirección asociada, puede lanzar una `NoResultException`.
+
+---
+
+## 11. EntidadDAO
+
+### 11.1Método: `insert(E entity)`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - La entidad es no nula y tiene datos válidos.
+   - La operación persiste la entidad y devuelve `1`.
+2. **Inválida:**
+   - La entidad es `null`, lanza una `IllegalArgumentException`.
+   - La entidad tiene datos no válidos o viola restricciones de la base de datos, devolviendo `0`.
+
+#### Valores límites:
+- Entidad con la cantidad mínima de atributos requeridos.
+- Entidad con el máximo número de atributos y relaciones complejas.
+
+---
+
+### 11.2Método: `update(E entity)`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - La entidad existe en la base de datos, contiene datos válidos y se actualiza correctamente devolviendo `1`.
+2. **Inválida:**
+   - La entidad es `null`, lanza una `IllegalArgumentException`.
+   - La entidad no existe, devuelve `0`.
+   - La entidad contiene datos inválidos, devuelve `0`.
+
+#### Valores límites:
+- Entidad con solo los atributos obligatorios.
+- Entidad compleja con relaciones a múltiples entidades.
+
+---
+
+### 11.3. Método: `delete(E entity)`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - La entidad es válida y existe en la base de datos, se elimina y devuelve `1`.
+2. **Inválida:**
+   - La entidad es `null`, lanza una `IllegalArgumentException`.
+   - La entidad no existe, devuelve `0`.
+
+#### Valores límites:
+- Entidad con el mínimo número de datos necesarios.
+- Entidad con relaciones asociadas a otras entidades.
+
+---
+
+### 11.4. Método: `select(String id)`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - El ID es válido y corresponde a un registro existente en la base de datos, devuelve un `Optional` con la entidad.
+2. **Inválida:**
+   - El ID es `null` o no existe en la base de datos, devuelve `Optional.empty()`.
+
+#### Valores límites:
+- ID mínimo válido, como `"1"`.
+- ID máximo permitido, como `Long.MAX_VALUE`.
+
+---
+
+### 11.5. Método: `findById(Long id)`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - El ID es válido y existe en la base de datos, devuelve un `Optional` con la entidad.
+2. **Inválida:**
+   - El ID es `null` o no existe en la base de datos, devuelve `Optional.empty()`.
+
+#### Valores límites:
+- ID mínimo permitido: `1`.
+- ID máximo permitido por el esquema de base de datos.
+
+---
+
+### 11.6. Método: `findAll()`
+
+#### Clases de equivalencia:
+1. **Válida:**
+   - La base de datos contiene registros, devuelve una lista con todas las entidades.
+2. **Inválida:**
+   - La base de datos está vacía, devuelve una lista vacía.
+
+#### Valores límites:
+- Base de datos vacía.
+- Base de datos con el máximo número de registros permitidos.
+
+---
+
+## 12. GestorBaseDatos
+
+### 12.1. Método: `conectar()`
+
+#### Clases de equivalencia:
+1. **Válidas:**
+   - La base de datos está disponible y accesible.
+   - Las credenciales son correctas y la URL es válida.
+2. **Inválidas:**
+   - Base de datos inaccesible, credenciales incorrectas o URL inválida.
+   - Problemas de red.
+
+#### Valores máximos y mínimos:
+- **Máximo:** Conexión establecida correctamente.
+- **Mínimo:** URL incorrecta, credenciales erróneas o base de datos no disponible.
+
+#### Conjeturas de errores:
+- `SQLException`: Por base de datos no disponible o credenciales/URL incorrectas.
+- `NullPointerException`: Si la conexión no se inicializa correctamente.
+
+---
+
+### 12.2. Método: `ejecutarConsulta(String consulta)`
+
+#### Clases de equivalencia:
+1. **Válidas:**
+   - Consulta SQL válida que devuelve resultados.
+2. **Inválidas:**
+   - Consulta SQL con errores de sintaxis o tablas inexistentes.
+   - Conexión no disponible.
+   - Resultados nulos o vacíos.
+
+#### Valores máximos y mínimos:
+- **Máximo:** Consulta válida con múltiples registros.
+- **Mínimo:** Consulta que devuelve resultados vacíos.
+
+#### Conjeturas de errores:
+- `SQLException`: Si la consulta tiene errores de sintaxis.
+- `NullPointerException`: Si la conexión es `null`.
+
+---
+
+### 12.3. Método: `insert(String sql)`
+
+#### Clases de equivalencia:
+1. **Válidas:**
+   - Sentencia SQL de inserción válida con datos correctos.
+2. **Inválidas:**
+   - Sentencia SQL inválida.
+   - Conexión no disponible.
+   - Violación de restricciones, como claves primarias duplicadas.
+
+#### Valores máximos y mínimos:
+- **Máximo:** Inserción exitosa de múltiples registros.
+- **Mínimo:** Inserción fallida por errores en la sentencia SQL.
+
+#### Conjeturas de errores:
+- `SQLException`: Por errores de sintaxis o restricciones.
+- `NullPointerException`: Si la conexión es `null`.
+
+---
+
+### 12.4. Método: `update(String sql)`
+
+#### Clases de equivalencia:
+1. **Válidas:**
+   - Sentencia SQL de actualización válida que modifica registros.
+2. **Inválidas:**
+   - Sentencia SQL inválida.
+   - Conexión no disponible.
+   - Condiciones incorrectas que no afectan registros.
+
+#### Valores máximos y mínimos:
+- **Máximo:** Actualización exitosa de múltiples registros.
+- **Mínimo:** Sin cambios por condiciones inválidas.
+
+#### Conjeturas de errores:
+- `SQLException`: Por sentencias SQL incorrectas.
+- `NullPointerException`: Si la conexión es `null`.
+
+---
+
+### 12.5. Método: `desconectar()`
+
+#### Clases de equivalencia:
+1. **Válidas:**
+   - La conexión está abierta y se cierra correctamente.
+2. **Inválidas:**
+   - La conexión ya está cerrada o no se estableció previamente.
+
+#### Valores máximos y mínimos:
+- **Máximo:** Desconexión exitosa.
+- **Mínimo:** Intentar desconectar sin conexión activa.
+
+#### Conjeturas de errores:
+- `SQLException`: Por errores al cerrar la conexión.
+- `NullPointerException`: Si la conexión es `null`.
+
 
 
