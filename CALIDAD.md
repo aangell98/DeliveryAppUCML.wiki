@@ -1,5 +1,19 @@
-En este apartado se explicará como hemos llevado a cabo el proceso de calidad del proyecto. Para ello, hemos usado SonarQube para pasar los controles de calidad requeridos.
-Los errores que ha detectado el programa lo ha dividido en diferentes atributos: Consistencia, Intencionabilidad, Adaptabilidad y Responsabilidad.
+En este apartado se detalla como hemos llevado a cabo el proceso de calidad del proyecto. Para ello, hemos usado SonarQube para pasar los controles de calidad requeridos.
+Los errores que ha detectado el programa fueron etiquetados como: Consistencia, Intencionabilidad, Adaptabilidad y Responsabilidad.
+
+# **Resumen**
+
+| Tipo error          | Antes | Después | Mejora |
+|---------------------|-------|---------|--------|
+| Consistencia        |    82 |       0 |   100% |
+| Intencionalidad     |    61 |       0 |   100% |
+| Adaptabilidad       |    41 |       0 |   100% |
+| Responsabilidad     |     0 |       0 |   100% |
+| **TOTAL**           |   184 |       0 |   100% |
+
+Se consiguió una mejora del 100% respecto al código original.
+
+# Desglose de errores por secciones:
 
 ## **ERRORES DE CONSISTENCIA**
 
@@ -282,18 +296,3 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 ## **ERRORES DE RESPONSABILIDAD**
 
 **En cuánto a los errores de responsabilidad no hemos detectado ningún error en nuestro código.**
-
-# **Resumen**
-
-| Tipo error          | Antes | Después | Mejora |
-|---------------------|-------|---------|--------|
-| Consistencia        |    82 |       0 |   100% |
-| Intencionalidad     |    61 |       0 |   100% |
-| Adaptabilidad       |    41 |       0 |   100% |
-| Responsabilidad     |     0 |       0 |   100% |
-| **TOTAL**           |   184 |       0 |   100% |
-
-Se consiguió una mejora del 100% respecto al código original.
-
-
-
