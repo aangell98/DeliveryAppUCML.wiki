@@ -206,6 +206,7 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 
 ![image](https://github.com/user-attachments/assets/1bd456ae-5491-4e2b-bd08-c6713fbc7a63)
 
+
 ##**ERRORES DE RESPONSABILIDAD**
 
 **En cuánto a los errores de responsabilidad no hemos detectado ningún error en nuestro código.**
