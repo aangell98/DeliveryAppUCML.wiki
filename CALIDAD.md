@@ -206,6 +206,78 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 
 ![image](https://github.com/user-attachments/assets/1bd456ae-5491-4e2b-bd08-c6713fbc7a63)
 
+**- Format specifiers should be used instead of string concatenation:** Este error nos pide que en vez de concatenar cadenas, deberíamos utilizar especificadores de formato. 
+
+![1](https://github.com/user-attachments/assets/129eee0e-fbcd-4299-aa54-101d1a6d960f)
+
+**Solución**
+
+![2](https://github.com/user-attachments/assets/08331590-56b6-4407-a8ad-abb060638823)
+
+**- Remove this unused import 'com.fasterxml.jackson.annotation.JsonBackReference':** Este error nos pide eliminar la biblioteca com.fasterxml.jackson.annotation.JsonBackReference', porque no se esta utilizando. 
+
+![image](https://github.com/user-attachments/assets/8d660226-7b3f-4f53-96b9-38611cf95ba7)
+
+**- "entityManager" is the name of a field in "EntidadDAO":** Este error nos pide cambiar el nombre de entityManager. 
+
+![image](https://github.com/user-attachments/assets/a4ae9ba2-e54a-46f1-9480-eaa1f6f64c47)
+
+**- Remove this unused import 'es.uclm.delivery.dominio.entidades.CodigoPostal': Este error nos pide que eliminemos la biblioteca es.uclm.delivery.dominio.entidades.CodigoPostal, porque no se esta utilizando. 
+
+![image](https://github.com/user-attachments/assets/479b5429-f5eb-40cb-bee7-7737cbd81ad1)
+
+**- Remove this unused import 'org.springframework.ui.Model':** Este error no pide que eliminemos la biblioteca org.springframework.ui.Model, porque no se esta usando. 
+
+![image](https://github.com/user-attachments/assets/68c9f009-c9d8-40b6-9672-ceebf846ff31)
+
+**- Remove usage of generic wildcard type:** Este error nos pide eliminar el tipo genérico comodín (?), para obtener mayor claridad. 
+
+![image](https://github.com/user-attachments/assets/2748ce7e-c160-4cc1-b661-474f925d359a)
+
+**Solución:**
+
+![image](https://github.com/user-attachments/assets/89e067f6-028a-431c-a122-09ac32e61a20)
+
+**- Catch a list of specific exception subtypes instead:** Este error nos pide que utilicemos excepciones mas especificas. 
+
+![image](https://github.com/user-attachments/assets/a403f305-1384-44ca-ae10-704e3df64f47)
+
+**Solución:** 
+
+![image](https://github.com/user-attachments/assets/5563016a-661b-47eb-8b7b-1f4a5ec834a6)
+
+**- Remove this unused import 'jakarta.persistence.EntityManager':** Este erro nos pide que eliminemos la biblioteca jakarta.persistence.EntityManager, porque no se esta utilizando. 
+
+![image](https://github.com/user-attachments/assets/f94d51db-aabc-4765-899e-68fc1e6b2ded)
+
+**- Remove this unused import 'jakarta.persistence.PersistenceContext':** Este error nos pide que eliminemos la biblioteca jakarta.persistence.PersistenceContext, porque no se esta utilizando. 
+
+![image](https://github.com/user-attachments/assets/6fcc98bc-9a6e-4ea5-b4d4-58240f0d4c64)
+
+**- Change the visibility of this constructor to "protected":** Este erro nos pide que cambiemos la visibilidad public del constructor a protected.
+
+![image](https://github.com/user-attachments/assets/7bff3f17-494d-4f92-b3ce-32c388f58b54)
+
+**Solución**: 
+
+![image](https://github.com/user-attachments/assets/f42190fd-ce5a-4b03-b07e-afe32b925924)
+
+**- Remove this unused import 'java.util.Optional':** Este erro nos pide que eliminemos la biblioteca java.util.Optional, porque no se esta utilizando.
+
+![image](https://github.com/user-attachments/assets/d404d33a-886d-4ce9-98a1-7dd8e9c831bd)
+
+**- Catch a list of specific exception subtypes instead:** Este error nos pide que utilicemos excepciones mas especificas. 
+
+![image](https://github.com/user-attachments/assets/9eb74511-e01c-44fa-8b70-8b8c78f41edf)
+
+**Solución:** 
+
+![image](https://github.com/user-attachments/assets/b9917416-e58d-4f05-bfaa-17bef7ec8c4b)
+
+**- Remove this unused import 'java.util.stream.Collectors':** Este error nos pide que eliminemos la biblioteca java.util.stream.Collectors, ya que no se esta usando. 
+
+![image](https://github.com/user-attachments/assets/d3ecf950-4d7c-41ac-b06e-04ccb1c89e8f)
+
 
 ##**ERRORES DE RESPONSABILIDAD**
 
