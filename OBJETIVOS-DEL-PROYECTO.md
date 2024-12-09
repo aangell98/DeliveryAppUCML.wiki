@@ -1,4 +1,3 @@
-#  **Objetivos del Proyecto**
 La aplicación web tiene como objetivo central facilitar y optimizar el proceso de pedidos y repartos de comida a domicilio, permitiendo una experiencia de usuario personalizada y eficiente para todos los roles involucrados: Clientes, Restaurantes y Repartidores. Los objetivos específicos del proyecto se pueden dividir según cada tipo de usuario y sus necesidades:
 
 # **Usuarios Anónimos:**
