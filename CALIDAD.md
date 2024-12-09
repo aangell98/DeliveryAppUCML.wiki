@@ -1,7 +1,7 @@
 En este apartado se explicará como hemos llevado a cabo el proceso de calidad del proyecto. Para ello, hemos usado SonarQube para pasar los controles de calidad requeridos.
 Los errores que ha detectado el programa lo ha dividido en diferentes atributos: Consistencia, Intencionabilidad, Adaptabilidad y Responsabilidad.
 
-##**ERRORES DE CONSISTENCIA**
+## **ERRORES DE CONSISTENCIA**
 
 **Los errores en la parte de consistencia han sido los siguientes:**
 
@@ -30,7 +30,7 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 
 ![image](https://github.com/user-attachments/assets/95f0c42e-75fd-4444-b5c9-e390221f023a)
 
-##**ERRORES DE INTENCIONABILIDAD**
+## **ERRORES DE INTENCIONABILIDAD**
 
 **Los errores en la parte de intencionabilidad han sido los siguientes:**
 
@@ -174,7 +174,7 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 
 ![image](https://github.com/user-attachments/assets/2b92e74f-58cc-4e3b-ba80-6705d6b61325)
 
-##**ERRORES DE ADAPTABILIDAD**
+## **ERRORES DE ADAPTABILIDAD**
 
 **Los errores en la parte de adaptabilidad han sido los siguientes:**
 
@@ -279,9 +279,21 @@ Los errores que ha detectado el programa lo ha dividido en diferentes atributos:
 ![image](https://github.com/user-attachments/assets/d3ecf950-4d7c-41ac-b06e-04ccb1c89e8f)
 
 
-##**ERRORES DE RESPONSABILIDAD**
+## **ERRORES DE RESPONSABILIDAD**
 
 **En cuánto a los errores de responsabilidad no hemos detectado ningún error en nuestro código.**
+
+# **Resumen**
+
+| Tipo error          | Antes | Después | Mejora |
+|---------------------|-------|---------|--------|
+| Consistencia        |    82 |       0 |   100% |
+| Intencionalidad     |    61 |       0 |   100% |
+| Adaptabilidad       |    41 |       0 |   100% |
+| Responsabilidad     |     0 |       0 |   100% |
+| **TOTAL**           |   184 |       0 |   100% |
+
+Se consiguió una mejora del 100% respecto al código original.
 
 
 
