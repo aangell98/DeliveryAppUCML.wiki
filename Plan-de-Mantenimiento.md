@@ -1,2 +1,6 @@
 El mantenimiento de una aplicación web es esencial para garantizar su correcto funcionamiento, mejorar la experiencia del usuario y adaptarse a los cambios tecnológicos o legales. A continuación, se describe un plan de mantenimiento para tu aplicación, teniendo en cuenta aspectos correctivos, preventivos, perfectivos, adaptativos y evolutivos.
 
+El mantenimiento correctivo se centra en la detección y resolución de errores. Los errores deberán clasificarse por prioridad (críticos, altos, medios, bajos) y gestionarse mediante un sistema como Kamban, el cual ya usamos. Antes de implementar correcciones en producción, se deben replicar y validar en un entorno de desarrollo, asegurándose de que las soluciones no generen problemas adicionales mediante pruebas de regresión.
+
+Para prevenir problemas futuros, es importante actualizar regularmente las dependencias del proyecto, asegurando la compatibilidad con nuevas versiones. Herramientas como Dependabot pueden automatizar este proceso. Además, se deben realizar auditorías periódicas de seguridad utilizando soluciones como OWASP Dependency-Check, para identificar y corregir vulnerabilidades. En cuanto a la base de datos, deberíamos optimizar consultas, revisar índices y programar respaldos automáticos diarios, verificando su integridad mediante pruebas de restauración periódicas.
+
