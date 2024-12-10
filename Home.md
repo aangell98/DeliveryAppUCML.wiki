@@ -33,7 +33,7 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
    En esta pagina se detalla todo lo relacionado con la calidad del proyecto
    
 2. Metodologia de Desarrollo
-   Detalle de los directorios y archivos más importantes.
+   En esta pagina de detalla como se ha llevado a cabo el desarrollo de la app
 
 3. Objetivos del Proyecto
    En este apartado se detallan los objetivos del proyecto
