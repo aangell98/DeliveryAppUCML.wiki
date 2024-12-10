@@ -4,6 +4,8 @@
 ![image](https://github.com/user-attachments/assets/097c17b9-8167-49b6-9f6a-2c2ba21be1e0)
 
 ## **Sprint 3: Objetivos y Planificación**
+
+### **Duración:**  
 Una semana
 
 ### **Objetivo del Sprint:** 
