@@ -29,20 +29,23 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 ---
 
 ## 📂 **Estructura de la Wiki**
-1. [Calidad](./Calidad.md)  
+1. Calidad  
    En esta pagina se detalla todo lo relacionado con la calidad del proyecto
    
-2. [Metodologia de Desarrollo](./Metodologia-de-desarrollo.md)  
+2. Metodologia de Desarrollo
    Detalle de los directorios y archivos más importantes.
 
-3. [Guía para Desarrolladores](./Guía-para-Desarrolladores.md)  
-   Información técnica para contribuir al desarrollo del proyecto.
+3. Objetivos del Proyecto
+   En este apartado se detallan los objetivos del proyecto
 
-4. [Guía de Usuario](./Guía-de-Usuario.md)  
-   Instrucciones para usar la aplicación como cliente, restaurante o repartidor.
+4. Plan de Mantenimiento 
+   En este apartado se detalla el plan de mantenimiento de la app
 
-5. [Pruebas](./Pruebas.md)  
-   Cómo ejecutar y crear pruebas para garantizar la calidad del código.
+5. SPRINTS 
+   En este apartado se incluye toda la documentacion para cada uno de los sprints realizados en el desarrollo
+
+6. Testing
+   En este apartado se detalla el testing realizado en la app
 
 ---
 
@@ -52,14 +55,6 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 - **H2 Database** para almacenamiento de datos local.
 - **Maven** como herramienta de gestión de dependencias.
 - **CSS** para estilos visuales.
-
----
-
-## 🤝 **Contribuciones**
-
-Las contribuciones son bienvenidas. Si quieres colaborar, consulta nuestra [Guía para Contribuciones](./Contribuciones.md).
-
----
 
 ## 📜 **Licencia**
 
