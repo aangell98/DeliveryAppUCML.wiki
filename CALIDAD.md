@@ -5,9 +5,9 @@ Los errores que ha detectado el programa fueron etiquetados como: Consistencia, 
 
 | Tipo error          | Antes | Después | Mejora |
 |---------------------|-------|---------|--------|
-| Consistencia        |    82 |       0 |   100% |
-| Intencionalidad     |    61 |       0 |   100% |
-| Adaptabilidad       |    41 |       0 |   100% |
+| Consistencia        |    61 |       0 |   100% |
+| Intencionalidad     |   103 |       0 |   100% |
+| Adaptabilidad       |    20 |       0 |   100% |
 | Responsabilidad     |     0 |       0 |   100% |
 | **TOTAL**           |   184 |       0 |   100% |
 
