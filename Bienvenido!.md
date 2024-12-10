@@ -29,10 +29,10 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 ---
 
 ## 📂 **Estructura de la Wiki**
-1. [Instalación y Configuración](./Instalación-y-Configuración.md)  
-   Guía paso a paso para configurar el proyecto localmente.
+1. [Calidad](./Calidad.md)  
+   En esta pagina se detalla todo lo relacionado con la calidad del proyecto
    
-2. [Estructura del Proyecto](./Estructura-del-Proyecto.md)  
+2. [Metodologia de Desarrollo](./Metodologia-de-desarrollo.md)  
    Detalle de los directorios y archivos más importantes.
 
 3. [Guía para Desarrolladores](./Guía-para-Desarrolladores.md)  
