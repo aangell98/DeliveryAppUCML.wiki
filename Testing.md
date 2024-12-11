@@ -263,6 +263,17 @@ En esta página se detallan las clases de equivalencia, los valores máximos y m
 - **Error si el repartidor no tiene acceso al sistema.**
 - **Error si un pedido no tiene datos completos.**
 
+## 3.8 testConfirmarPedidoConCarritoVacio
+### Descripción:
+- Este test verifica el comportamiento del sistema al intentar confirmar un pedido cuando el carrito está vacío.  
+### Clases de Equivalencia
+- Carrito vacío.  
+### Valores Límites
+- Confirmar pedido con 0 ítems en el carrito.  
+### Conjeturas de Errores  
+- **Error** indicando que el carrito no puede estar vacío.
+- **Validación** para evitar registro de pedidos sin ítems.
+
 # 4. GestorRepartos
 
 ## 4.1 autoasignarPedido
