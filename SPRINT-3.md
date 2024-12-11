@@ -32,6 +32,6 @@ Además, activamos nuevas reglas entre las que destacan las siguientes:
 
 La regla ".equals() should not be used to test the values of 'Atomic' classes" se refiere a que no es adecuado usar el método .equals() para comparar los valores de las clases que pertenecen al paquete java.util.concurrent.atomic (como AtomicInteger, AtomicLong, AtomicReference, etc.). Esto nos parecio correcto ya que era una regla que estabamos incumpliendo y podia ocasionar problemas de sincronización y consistencia ya que al comparar objetos atómicos usando .equals() podría no reflejarse el valor actual en un entorno multihilo, ya que el valor de estas clases podría cambiar entre el momento de la llamada a .equals() y el momento en que se realiza la comparación.
 
-Por otro lado
+Por otro lado la regla "== and != should not be used when 'equals' is overridden" advierte contra el uso de == o != cuando se ha sobrescrito equals(), ya que esos operadores solo comparan referencias de objetos, mientras que equals() debería comparar el contenido de los objetos. Por tanto, siempre que se sobreescriba equals(), se debe usar ese método para realizar comparaciones de objetos, no == o !=.
 
 
