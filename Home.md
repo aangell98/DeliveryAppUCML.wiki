@@ -43,11 +43,11 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 
 5. [SPRINTS](#)  
    En este apartado se incluye toda la documentación para cada uno de los sprints realizados en el desarrollo.
-   - [SPRINT1](./SPRINT1)
-   - [SPRINT2](./SPRINT2)
-   - [SPRINT3](./SPRINT3)
-   - [SPRINT4](./SPRINT4)
-   - [SPRINT5](./SPRINT5)
+   - [SPRINT1](./SPRINT-1)
+   - [SPRINT2](./SPRINT-2)
+   - [SPRINT3](./SPRINT-3)
+   - [SPRINT4](./SPRINT-4)
+   - [SPRINT5](./SPRINT-5)
 
 6. [Testing](./Testing)  
    En este apartado se detalla el testing realizado en la app.
