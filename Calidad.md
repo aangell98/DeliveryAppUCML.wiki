@@ -1,7 +1,7 @@
 En este apartado se detalla como hemos llevado a cabo el proceso de calidad del proyecto. Para ello, hemos usado SonarQube para pasar los controles de calidad requeridos.
 Los errores que ha detectado el programa fueron etiquetados como: Consistencia, Intencionabilidad, Adaptabilidad y Responsabilidad.
 
-# **Metodologia utilizada**
+# **Metodología utilizada**
 
 Se realizaron análisis con Sonar integrado con github actions garantizando un control de calidad continuo en cada commit. Las ramas analizadas fueron en un principio únicamente develop para después ampliar el análisis a las ramas de release y master y para poder llevar un control adecuado durante el despliegue de las versiones.
 
