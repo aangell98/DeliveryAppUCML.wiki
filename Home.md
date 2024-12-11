@@ -63,7 +63,7 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 
 ## 📜 **Licencia**
 
-Este proyecto está licenciado bajo la [Licencia MIT](./LICENSE).
+Este proyecto está licenciado bajo la [Licencia MIT](./LICENCIA).
 
 ---
 
