@@ -30,5 +30,8 @@ También, desactivamos las reglas anti-injection, ya que para nuestro proyecto q
 Además, activamos nuevas reglas entre las que destacan las siguientes: 
 ![Imagen de WhatsApp 2024-12-10 a las 19 48 29_ba10a82f](https://github.com/user-attachments/assets/95fdc6c1-2953-42b5-8a49-5ca57ca56b05)
 
+La regla ".equals() should not be used to test the values of 'Atomic' classes" se refiere a que no es adecuado usar el método .equals() para comparar los valores de las clases que pertenecen al paquete java.util.concurrent.atomic (como AtomicInteger, AtomicLong, AtomicReference, etc.). Esto nos parecio correcto ya que era una regla que estabamos incumpliendo y podia ocasionar problemas de sincronización y consistencia ya que al comparar objetos atómicos usando .equals() podría no reflejarse el valor actual en un entorno multihilo, ya que el valor de estas clases podría cambiar entre el momento de la llamada a .equals() y el momento en que se realiza la comparación.
+
+Por otro lado
 
 
