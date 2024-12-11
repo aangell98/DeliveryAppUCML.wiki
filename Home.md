@@ -41,8 +41,13 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 4. [Plan de Mantenimiento](./Plan-de-Mantenimiento)  
    En este apartado se detalla el plan de mantenimiento de la app.
 
-5. [SPRINTS](./SPRINTS)  
+5. [SPRINTS](#)  
    En este apartado se incluye toda la documentación para cada uno de los sprints realizados en el desarrollo.
+   - [SPRINT1](./SPRINT1)
+   - [SPRINT2](./SPRINT2)
+   - [SPRINT3](./SPRINT3)
+   - [SPRINT4](./SPRINT4)
+   - [SPRINT5](./SPRINT5)
 
 6. [Testing](./Testing)  
    En este apartado se detalla el testing realizado en la app.
