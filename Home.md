@@ -29,23 +29,23 @@ Este proyecto es una plataforma que conecta a clientes, restaurantes y repartido
 ---
 
 ## 📂 **Estructura de la Wiki**
-1. Calidad  
-   En esta pagina se detalla todo lo relacionado con la calidad del proyecto
+1. [Calidad](./Calidad)  
+   En esta página se detalla todo lo relacionado con la calidad del proyecto.
    
-2. Metodologia de Desarrollo
-   En esta pagina de detalla como se ha llevado a cabo el desarrollo de la app
+2. [Metodología de Desarrollo](./Metodologia-de-Desarrollo)  
+   En esta página se detalla cómo se ha llevado a cabo el desarrollo de la app.
 
-3. Objetivos del Proyecto
-   En este apartado se detallan los objetivos del proyecto
+3. [Objetivos del Proyecto](./Objetivos-del-Proyecto)  
+   En este apartado se detallan los objetivos del proyecto.
 
-4. Plan de Mantenimiento 
-   En este apartado se detalla el plan de mantenimiento de la app
+4. [Plan de Mantenimiento](./Plan-de-Mantenimiento)  
+   En este apartado se detalla el plan de mantenimiento de la app.
 
-5. SPRINTS 
-   En este apartado se incluye toda la documentacion para cada uno de los sprints realizados en el desarrollo
+5. [SPRINTS](./SPRINTS)  
+   En este apartado se incluye toda la documentación para cada uno de los sprints realizados en el desarrollo.
 
-6. Testing
-   En este apartado se detalla el testing realizado en la app
+6. [Testing](./Testing)  
+   En este apartado se detalla el testing realizado en la app.
 
 ---
 
